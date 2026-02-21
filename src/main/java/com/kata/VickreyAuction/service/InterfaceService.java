@@ -5,12 +5,11 @@ import org.springframework.stereotype.Service;
 import java.util.UUID;
 
 @Service
-public interface InterfaceService<T> {
+public interface InterfaceService<T, C, D> {
 
+    public T addItem(C object);
 
-    public T addItem(T object);
-
-    public T getItem(UUID idItem);
+    public D getItem(UUID idItem);
 
     public void deleteItem(UUID idIte);
 

@@ -1,7 +1,14 @@
 package com.kata.VickreyAuction.repository;
 
+import com.kata.VickreyAuction.model.Product;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.UUID;
+
 @Repository
-public interface ProductRepository {
+public interface ProductRepository extends JpaRepository<Product, UUID> {
+
+
+
 }

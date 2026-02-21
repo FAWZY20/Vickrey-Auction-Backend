@@ -1,5 +1,7 @@
 package com.kata.VickreyAuction.controler;
 
+import com.kata.VickreyAuction.DTO.BiddersCreateDTO;
+import com.kata.VickreyAuction.DTO.BiddersDTO;
 import com.kata.VickreyAuction.model.Bidders;
 import com.kata.VickreyAuction.service.BiddersService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("api/bidders/")
+@RequestMapping("/api/bidders/")
 public class BiddersControler {
 
     private final BiddersService biddersService;
@@ -20,9 +22,9 @@ public class BiddersControler {
     }
 
     @PostMapping
-    public ResponseEntity<?> addBidders(@RequestBody Bidders bidders) {
+    public ResponseEntity<?> addBidders(@RequestBody BiddersCreateDTO biddersDto) {
         try {
-            Bidders saved = biddersService.addItem(bidders);
+            Bidders saved = biddersService.addItem(biddersDto);
             return ResponseEntity.ok(saved);
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
@@ -32,7 +34,7 @@ public class BiddersControler {
     @GetMapping("/{id}")
     public ResponseEntity<?> getBidders(@PathVariable UUID id) {
         try {
-            Bidders bidders = biddersService.getItem(id);
+            BiddersDTO bidders = biddersService.getItem(id);
             return ResponseEntity.ok(bidders);
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
